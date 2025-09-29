@@ -1,0 +1,22 @@
+data_path: 'dataset/downstream/'
+benchmark_filename: [train, valid, test]
+alias_of_item_id: [item_id_list]
+load_col:
+  inter: [user_id, item_id_list, item_id]
+train_neg_sample_args: ~
+unisrec_transform: ~
+
+topk: [10, 50]
+metrics: [HIT, NDCG]
+valid_metric: NDCG@10
+eval_batch_size: 2048
+stopping_step: 10
+
+# 图像相关配置
+image_dir: "dataset/downstream/{dataset}/{dataset}_cover"  # 使用 {dataset} 作为占位符，会被实际数据集名替换
+image_size: 224
+n_heads: 4
+hidden_size: 300
+plm_size: 768
+plm_suffix: feat1CLS
+adapter_layers: [768, 300]
